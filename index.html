@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanda Dwi Husna | Portofolio</title>
+    <link rel="icon" type="image/png" href="n.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <div id="preloader">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">ND<span>.</span></div>
+
+            <div class="nav-center">
+                <button class="lang-toggle" id="langToggle" aria-label="Toggle Language">
+                    <span class="lang-id active">ID</span>
+                    <span class="lang-en">EN</span>
+                </button>
+            </div>
+
+            <div class="nav-menu" id="navMenu">
+                <div class="sidebar-header">
+                    <div class="sidebar-profile">
+                        <div class="sidebar-avatar">
+                            <img src="image/saya/acuu.jpg" alt="Nanda Dwi">
+                        </div>
+                        <div class="sidebar-profile-info">
+                            <div class="sidebar-name">Nanda Dwi Husna Sadikin</div>
+                            <div class="sidebar-role">Informatics Engineer</div>
+                            <div class="sidebar-status-badge">
+                                <span class="status-dot"></span>
+                                <span>Open to Work</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-divider">
+                    <span>Navigation</span>
+                </div>
+
+                <ul class="sidebar-nav-list">
+                    <li>
+                        <a href="#home" class="nav-link active" data-section="home">
+                            <span class="nav-link-icon"><i class="fas fa-home"></i></span>
+                            <span class="nav-link-text">Home</span>
+                            <span class="nav-link-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#about" class="nav-link" data-section="about">
+                            <span class="nav-link-icon"><i class="fas fa-user"></i></span>
+                            <span class="nav-link-text">About</span>
+                            <span class="nav-link-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#experience" class="nav-link" data-section="experience">
+                            <span class="nav-link-icon"><i class="fas fa-briefcase"></i></span>
+                            <span class="nav-link-text">Experience</span>
+                            <span class="nav-link-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#skills" class="nav-link" data-section="skills">
+                            <span class="nav-link-icon"><i class="fas fa-code"></i></span>
+                            <span class="nav-link-text">Skills</span>
+                            <span class="nav-link-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#projects" class="nav-link" data-section="projects">
+                            <span class="nav-link-icon"><i class="fas fa-th-large"></i></span>
+                            <span class="nav-link-text">Portfolio</span>
+                            <span class="nav-link-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#education" class="nav-link" data-section="education">
+                            <span class="nav-link-icon"><i class="fas fa-envelope"></i></span>
+                            <span class="nav-link-text">Education</span>
+                            <span class="nav-link-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-footer">
+                    <div class="sidebar-footer-label">Connect with me</div>
+                    <div class="sidebar-social-links">
+                        <a href="https://github.com/NandaDwiHusnaS" class="sidebar-social-btn"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/nandadwihs" class="sidebar-social-btn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/6285156985867" class="sidebar-social-btn"><i
+                                class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:nandadwihs@gmail.com" class="sidebar-social-btn"><i
+                                class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right" style="display: flex; gap: 1rem; align-items: center;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+
+                <button class="nav-toggle" id="navToggle">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content">
+
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-text-content">
+                    <span class="badge" data-aos="fade-up">🚀 Available for Work</span>
+                    <h1 data-aos="fade-up" data-aos-delay="100">
+                        Hi, I'm <span class="text-gradient">Nanda Dwi Husna Sadikin</span>
+                    </h1>
+                    <h2 class="job-title" data-aos="fade-up" data-aos-delay="200">
+                        Informatics Engineer | Data Science & Web Dev Enthusiast
+                    </h2>
+                    <p class="hero-description" data-aos="fade-up" data-aos-delay="300">
+                        Bachelor of Informatics Engineering graduate from <strong>Adhirajasa Reswara Sanjaya
+                            University</strong> with a strong interest in data management and data-driven solutions.
+                        Experienced in handling data and supporting system operations.
+                    </p>
+                    <div class="hero-btns" data-aos="fade-up" data-aos-delay="400">
+                        <a href="#projects" class="btn btn-primary">Lihat Portfolio</a>
+                        <a href="assets/cv-nanda.pdf" class="btn btn-outline" download>
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image-content" data-aos="zoom-in">
+                    <div class="profile-frame">
+                        <img src="image/saya/acuu.jpg" alt="Nanda Dwi" class="profile-img">
+                        <div class="blob-bg"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Education Section -->
+        <section id="about" class="about-section">
+            <div class="glass-card about-card" data-aos="fade-up">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-grid">
+                    <!-- Kolom Bio -->
+                    <div class="about-info">
+                        <p>
+                            Saya adalah lulusan Teknik Informatika dari Universitas Adhirajasa Reswara Sanjaya yang
+                            memiliki antusiasme tinggi dalam dunia pengolahan data, Data Science, dan pengembangan
+                            perangkat lunak. Selama masa studi, saya mempelajari proses analisis data mulai dari data
+                            preparation, data cleaning, Exploratory Data Analysis (EDA),
+                            hingga visualisasi data.
+                        </p>
+
+                        <p>
+                            Selain memiliki minat dalam bidang data, saya juga memiliki pengalaman dalam pengembangan
+                            dan pemeliharaan sistem selama masa magang, termasuk troubleshooting aplikasi dan
+                            pengelolaan website. Saya senang memecahkan masalah kompleks melalui kode yang bersih,
+                            analisis data yang akurat, serta pengembangan solusi digital yang efektif.
+                        </p>
+                    </div>
+                    <!-- Kolom Education -->
+                    <div class="about-education">
+                        <h3 class="sub-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <div class="edu-item">
+                            <span class="edu-year">2021 - 2025</span>
+                            <h4>S1 Teknik Informatika</h4>
+                            <p>Universitas Adhirajasa Reswara Sanjaya</p>
+                        </div>
+                        <div class="edu-item">
+                            <span class="edu-year">2018 - 2021</span>
+                            <h4>Rekaya Perangkat Lunak</h4>
+                            <p>SMK Negeri 7 Baleendah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience-section">
+            <h2 class="section-title" style="text-align: left;">Work Experience</h2>
+            <div class="timeline">
+
+                <!-- Timeline Item: PT. Arkamaya (Internship) -->
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div class="timeline-company-info">
+                                <div class="company-icon"><i class="fas fa-code"></i></div>
+                                <div>
+                                    <h3 class="timeline-company">Web Developer Intern</h3>
+                                    <p class="timeline-location"><i class="fas fa-building"></i> PT. Arkamaya - Bandung
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="timeline-meta">
+                                <span class="timeline-badge badge-magang">Internship</span>
+                                <span class="timeline-date"><i class="fas fa-calendar-alt"></i> Mei 2024 – Januari
+                                    2025</span>
+                            </div>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li><i class="fas fa-check"></i> <span>Membantu pemeliharaan dan troubleshooting sistem
+                                    manajemen perusahaan untuk memastikan kelancaran operasional user.</span></li>
+                            <li><i class="fas fa-check"></i> <span>Melakukan identifikasi bug pada Frontend dan Backend
+                                    serta memberikan solusi perbaikan secara sistematis.</span></li>
+                            <li><i class="fas fa-check"></i> <span>Mengelola dokumentasi sistem menggunakan GitLab
+                                    sebagai version control untuk koordinasi tim yang efisien.</span></li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span>Troubleshooting</span><span>GitLab</span><span>Full-Stack</span><span>System
+                                Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeliine Item: Programmer Intern -->
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div class="timeline-company-info">
+                                <div class="company-icon"><i class="fas fa-code"></i></div>
+                                <div>
+                                    <h3 class="timeline-company">Programmer Intern</h3>
+                                    <p class="timeline-location"><i class="fas fa-building"></i> CV. Cyberlabs - Bandung
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="timeline-meta">
+                                <span class="timeline-badge badge-magang">Internship</span>
+                                <span class="timeline-date"><i class="fas fa-calendar-alt"></i> Januari 2020 – April
+                                    2020</span>
+                            </div>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>
+                                    Mengembangkan website profil perusahaan dengan mengimplementasikan fitur CRUD
+                                    (Create, Read, Update, Delete).
+                                </span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>
+                                    Merancang konsep dan langkah-langkah progresif dalam pengembangan platform
+                                    marketplace yang inovatif.
+                                </span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>
+                                    Mempelajari penggunaan Git untuk manajemen source code serta melakukan deployment
+                                    dan pengelolaan hosting menggunakan FileZilla.
+                                </span>
+                            </li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span>Web Development</span>
+                            <span>CRUD System</span>
+                            <span>Git Version Control</span>
+                            <span>Database Management</span>
+                            <span>Backend Development</span>
+                            <span>Hosting Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: RevoU (Independent Study) -->
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div class="timeline-company-info">
+                                <div class="company-icon"><i class="fas fa-database"></i></div>
+                                <div>
+                                    <h3 class="timeline-company">Data & Software Engineering</h3>
+                                    <p class="timeline-location"><i class="fas fa-university"></i> RevoU (Studi
+                                        Independen)</p>
+                                </div>
+                            </div>
+                            <div class="timeline-meta">
+                                <span class="timeline-badge badge-freelance">Education</span>
+                                <span class="timeline-date"><i class="fas fa-calendar-alt"></i> Agu 2023 – Des
+                                    2023</span>
+                            </div>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>
+                                    Mempelajari dasar Data Analyst dan Software Engineering, termasuk pengolahan data,
+                                    database, serta alur pengembangan perangkat lunak.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>
+                                    Terlibat dalam proyek pengembangan website E-commerce dengan fokus pada pengembangan
+                                    backend dan implementasi fitur utama seperti login, register, manajemen produk, dan
+                                    shopping cart.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>
+                                    Melakukan analisis data pada dataset video games untuk menghasilkan insight,
+                                    rekomendasi, dan strategi bisnis berdasarkan tren pasar serta preferensi pengguna.
+                                </span>
+                            </li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span>Data Analysis</span>
+                            <span>Software Engineering</span>
+                            <span>Backend Development</span>
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>E-Commerce</span>
+                            <span>Business Insight</span>
+                            <span>Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <h2 class="section-title text-center">Technical Skills</h2>
+            <div class="skills-container">
+                <!-- Kategori 1: Programming & Web -->
+                <div class="skill-category glass-card" data-aos="zoom-in">
+                    <h3><i class="fas fa-laptop-code"></i> Programming & Web</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>HTML/CSS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 90%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>JavaScript</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 85%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>NodeJS</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 70%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>VueJS</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 80%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Git & GitHub</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 80%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Katergori 2: Office & Productivity -->
+                <div class="skill-category glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <h3><i class="fas fa-briefcase"></i> Office & Productivity</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Microsoft Office</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 90%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Google Workspace</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 80%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 3: Data Science & ML -->
+                <div class="skill-category glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <h3><i class="fas fa-brain"></i> Data Science & ML</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Python</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 70%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Data Mining</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 85%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Machine Learning</span>
+                                <span>55%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 55%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>SQL</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 80%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Data Analysis</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 80%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 4: IT Support & Networking -->
+                <div class="skill-category glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <h3><i class="fas fa-desktop"></i> IT Support & Networking</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Technical Support</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 75%;"></span></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Networking</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-line"><span style="width: 60%;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- portofolio -->
+        <section id="projects" class="projects-section">
+            <h2 style="margin-bottom: 10px;" class="section-title">Featured Projects</h2>
+
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Dev</button>
+                <button class="filter-btn" data-filter="design">Data Analysis</button>
+                <button class="filter-btn" data-filter="dashboard">Data Visualization</button>
+            </div>
+
+            <div class="project-grid">
+                <!-- Project 1: Nstore -->
+                <div class="project-card glass-card fade-up-element" data-category="web" data-title="Nstore E-Commerce"
+                    data-desc="Platform e-commerce modern dengan fokus pada performa tinggi dan user experience. Dilengkapi dengan antarmuka yang bersih dan responsif untuk berbagai perangkat."
+                    data-tags="HTML,CSS,JavaScript,PHP" data-link="#"
+                    data-images='["image/porto/nstore/Nstore.png", "image/porto/nstore/Nstore-1.png", "image/porto/nstore/Nstore-2.png"]'>
+                    <div class="card-img">
+                        <img src="image/porto/nstore/Nstore.png" alt="Nstore E-Commerce">
+                    </div>
+                    <div class="card-info">
+                        <h3>Nstore E-Commerce</h3>
+                        <p>Website E-Commerce modern yang responsif dan ringan.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>Javascript</span></div>
+                    </div>
+                </div>
+
+                <!-- Project 2: FirstNews -->
+                <div class="project-card glass-card fade-up-element" data-category="web" data-title="FirstNews Portal"
+                    data-desc="Aplikasi portal berita yang menyajikan informasi terkini dengan layout yang mudah dibaca. Menampilkan kategori berita dan artikel populer."
+                    data-tags="HTML,CSS,JavaScript,API" data-link="#"
+                    data-images='["image/porto/firstNews/FirstNews.png", "image/porto/firstNews/FirstNews1.png", 
+                    "image/porto/firstNews/FirstNews2.png", "image/porto/firstNews/firstnews-.png", 
+                    "image/porto/firstNews/firstnews-1.png", "image/porto/firstNews/FirsNews-GetMore.png", "image/porto/firstNews/FirsNews-GetMore1.png"]'>
+                    <div class="card-img">
+                        <img src="image/porto/firstNews/FirstNews.png" alt="FirstNews">
+                    </div>
+                    <div class="card-info">
+                        <h3>FirstNews Portal</h3>
+                        <p>Web portal berita yang menyajikan informasi terkini secara real-time. termasuk login dan
+                            register admin untuk menambahkan berita</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>Materialize</span><span>PHP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Cloud -->
+                <div class="project-card glass-card fade-up-element" data-category="web"
+                    data-title="E-Commerce Dashboard"
+                    data-desc="Website Dashboard E-Commerce, pengguna, dan dilengkapi dengan login dan register."
+                    data-tags="HTML,Javascript,CSS,Node.js,Railway" data-link="#"
+                    data-images='["image/porto/cloud/cloud.png", "image/porto/cloud/cloud-1.png", "image/porto/cloud/cloud-login.png", "image/porto/cloud/cloud-regis.png", "image/porto/cloud/cloud-3.png"]'>
+                    <div class="card-img">
+                        <img src="image/porto/cloud/cloud.png" alt="Cloud Dashboard">
+                    </div>
+                    <div class="card-info">
+                        <h3>Cloud Dashboard</h3>
+                        <p>E-Commerce Dashboard dengan UI/UX yang menarik.</p>
+                        <div class="tags"><span>Web</span> <span>Dashboard</span><span>Rest Api</span></div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Manage -->
+                <div class="project-card glass-card fade-up-element" data-category="web" data-title="Manage App"
+                    data-desc="Dashboard manajemen proyek yang dirancang untuk membantu pengelolaan data dan alur kerja perusahaan secara terstruktur. 
+                    Sistem ini mencakup fitur pengelolaan user, customer, customer area, employee, member role, task workflow, project, project phase, dan project type untuk mendukung monitoring serta operasional proyek yang lebih efisien."
+                    data-tags="VueJS,NodeJS,NestJS" data-link="#"
+                    data-images='["image/porto/manage/manage.png", "image/porto/manage/manageDashboard.png", "image/porto/manage/manageCreate.png", "mage/porto/manage/manage1.png", "mage/porto/manage/manage2.png", "mage/porto/manage/manageMeeting.png"]'>
+                    <div class="card-img">
+                        <img src="image/porto/manage/manage.png" alt="Manage App">
+                    </div>
+                    <div class="card-info">
+                        <h3>Manage App</h3>
+                        <p>Website produktivitas untuk manajemen tugas dan kolaborasi tim.</p>
+                        <div class="tags"><span>Web App</span><span>Rest API</span><span>Productivity</span></div>
+                    </div>
+                </div>
+
+                <!-- Project 5: LogoDev -->
+                <div class="project-card glass-card fade-up-element" data-category="web"
+                    data-title="LogoDev Landing Page"
+                    data-desc="Landing page kreatif untuk agensi pengembangan software."
+                    data-tags="HTML,CSS,Materialize,PHP" data-link="#"
+                    data-images='["image/porto/logodev/LogoDev.png", "image/porto/logodev/Logodev1.png"]'>
+                    <div class="card-img">
+                        <img src="image/porto/logodev/LogoDev.png" alt="LogoDev">
+                    </div>
+                    <div class="card-info">
+                        <h3>LogoDev Agency</h3>
+                        <p>Landing page untuk agensi kreatif modern.</p>
+                        <div class="tags"><span>Design</span> <span>Landing Page</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Education and Certificate -->
+        <section id="education" class="education-section">
+            <h2 class="section-title">Education & Certification</h2>
+            <div class="project-grid">
+                <!-- Education 1 -->
+                <div class="project-card glass-card fade-up-element">
+                    <div class="card-info" style="justify-content: center;">
+                        <h3><i class="fas fa-graduation-cap"></i> S1 Teknik Informatika</h3>
+                        <p style="font-weight: 600; color: var(--text-light); margin-bottom: 0.5rem;">Universitas
+                            Adhirajasa Reswara Sanjaya</p>
+                        <p>IPK 3.92</p>
+                        <div class="tags"><span>2021 - 2025</span> <span>University</span></div>
+                    </div>
+                </div>
+
+                <!-- Education 2 -->
+                <div class="project-card glass-card fade-up-element">
+                    <div class="card-info" style="justify-content: center;">
+                        <h3><i class="fas fa-school"></i> Rekayasa Perangkat Lunak</h3>
+                        <p style="font-weight: 600; color: var(--text-light); margin-bottom: 0.5rem;">SMK Negeri 7
+                            Baleendah</p>
+                        <div class="tags"><span>2019 - 2021</span> <span>Vocational High School</span></div>
+                    </div>
+                </div>
+
+                <!-- Certificate 1 -->
+                <div class="project-card glass-card fade-up-element">
+                    <div class="card-info" style="justify-content: center;">
+                        <h3><i class="fas fa-certificate"></i> Data & Software Engineer</h3>
+                        <p style="font-weight: 600; color: var(--text-light); margin-bottom: 0.5rem;">RevoU (Studi
+                            Independen MSIB)</p>
+                        <div class="tags"><span>Agustus 2023 - Desember 2023</span> <span>Bootcamp</span></div>
+                    </div>
+                </div>
+                <!-- Certificate 2 -->
+                <div class="project-card glass-card fade-up-element">
+                    <div class="card-info" style="justify-content: center;">
+                        <h3><i class="fas fa-certificate"></i> Associate Data Science</h3>
+                        <p style="font-weight: 600; color: var(--text-light); margin-bottom: 0.5rem;">Pusat Artificial
+                            Intelligence ITB</p>
+                        <div class="tags"><span>Juli 2023 - Agustus 2023</span> <span>Bootcamp</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">Nanda Dwi<span>.</span></div>
+                    <p class="footer-desc">
+                        Informatics Engineer | Data Science Enthusiast & Web Developer.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Portfolio</a></li>
+                        <li><a href="#education">Education & Certificate</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact-info">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> nandadwihs@gmail.com</p>
+                    <p><i class="fas fa-phone-alt"></i> +6285156986867</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bandung, Indonesia</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 | Nanda Dwi Husna Sadikin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Project Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <button class="gallery-btn prev" id="prevImage"><i class="fas fa-chevron-left"></i></button>
+                    <div id="galleryImages">
+                        <!-- Images will be injected here -->
+                    </div>
+                    <button class="gallery-btn next" id="nextImage"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <h2 id="modalTitle">Project Title</h2>
+                <div class="tags" id="modalTags" style="margin-bottom: 1rem;">
+                    <!-- Tags will be injected here -->
+                </div>
+                <p id="modalDesc">Project description goes here.</p>
+
+                <div class="modal-footer">
+                    <a href="#" class="btn btn-primary" id="modalLink" target="_blank" rel="noopener noreferrer">
+                        <!-- Visit Project <i class="fas fa-external-link-alt"></i> -->
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+// 1. Preloader Logic (3 Seconds)
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    setTimeout(() => {
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+            preloader.style.visibility = 'hidden';
+        }, 500);
+    }, 3000); // 3000ms = 3 detik
+});
+
+// 2. Custom Cursor Logic
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+
+window.addEventListener('mousemove', (e) => {
+    const { clientX: x, clientY: y } = e;
+
+    cursorDot.style.left = `${x}px`;
+    cursorDot.style.top = `${y}px`;
+
+    // Ring sedikit terlambat (lag effect)
+    cursorRing.animate({
+        left: `${x}px`,
+        top: `${y}px`
+    }, { duration: 500, fill: "forwards" });
+});
+
+// 3. Toggle Sidebar & Overlay
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+function toggleSidebar() {
+    navMenu.classList.toggle('active');
+    sidebarOverlay.classList.toggle('active');
+    // Animasi hamburger
+    navToggle.classList.toggle('open');
+}
+
+navToggle.addEventListener('click', toggleSidebar);
+sidebarOverlay.addEventListener('click', toggleSidebar);
+
+// Gabungan Logika: Tutup Sidebar + Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+
+        // Jika hanya berisi #, jangan lakukan apa-apa
+        if (targetId === '#') return;
+
+        e.preventDefault();
+        const targetSection = document.querySelector(targetId);
+
+        if (targetSection) {
+            // 1. CEK: Gunakan nama fungsi yang benar 'toggleSidebar'
+            // Tutup sidebar jika sedang terbuka (khusus mobile)
+            if (navMenu.classList.contains('active')) {
+                toggleSidebar();
+            }
+
+            // 2. Eksekusi Scroll dengan perhitungan offset (agar tidak tertutup navbar)
+            const navbarHeight = 80;
+            const targetPosition = targetSection.offsetTop - navbarHeight;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+
+            // 3. Set active class secara manual
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        }
+    });
+});
+
+// Project Filtering Logic
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Active button UI
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+            if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                card.style.display = 'block';
+                setTimeout(() => card.style.opacity = '1', 10);
+            } else {
+                card.style.opacity = '0';
+                setTimeout(() => card.style.display = 'none', 300);
+            }
+        });
+    });
+});
+
+// --- Back to Top Logic ---
+const backToTopBtn = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('show');
+    } else {
+        backToTopBtn.classList.remove('show');
+    }
+});
+
+backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// Update Link Aktif saat Scroll (Opsional namun sangat disarankan)
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+    let current = 'home'; // Set default to home
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        // Use a dynamic threshold based on window height
+        if (window.scrollY >= (sectionTop - window.innerHeight / 3)) {
+            current = section.getAttribute('id');
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+        }
+    });
+});
+
+// Navbar Scroll Effect
+window.addEventListener('scroll', () => {
+    // Bisa ditambahkan efek shadow pada navbar saat scroll
+});
+
+// --- Language Translation Logic ---
+const langToggleBtn = document.getElementById('langToggle');
+const langIdSpan = document.querySelector('.lang-id');
+const langEnSpan = document.querySelector('.lang-en');
+
+let currentLang = localStorage.getItem('lang') || 'en';
+
+const dict = {
+    'en': {
+        '.nav-link[data-section="home"] .nav-link-text': 'Home',
+        '.nav-link[data-section="about"] .nav-link-text': 'About',
+        '.nav-link[data-section="experience"] .nav-link-text': 'Experience',
+        '.nav-link[data-section="skills"] .nav-link-text': 'Skills',
+        '.nav-link[data-section="projects"] .nav-link-text': 'Portfolio',
+        '.nav-link[data-section="education"] .nav-link-text': 'Education',
+        '.badge': '🚀 Available for Work',
+        '.hero-description': 'Bachelor of Informatics Engineering graduate from <strong>Adhirajasa Reswara Sanjaya University</strong> with a strong interest in data management and data-driven solutions. Experienced in handling data and supporting system operations.',
+        '.hero-btns a.btn-primary': 'View Portfolio',
+        '.hero-btns a.btn-outline': '<i class="fas fa-download"></i> Download CV',
+        '#about .section-title': 'About Me',
+        '.about-info p:nth-child(1)': 'I am an Informatics Engineering graduate from Adhirajasa Reswara Sanjaya University with a strong interest in data processing, Data Science, and software development.During my studies, I learned various data analysis processes including data preparation, data cleaning, Exploratory Data Analysis(EDA), and data visualization.',
+        '.about-info p:nth-child(2)': 'In addition to my interest in data, I also have experience in system development and maintenance during my internship, including application troubleshooting and website management. I enjoy solving complex problems through clean code, accurate data analysis, and the development of effective digital solutions.',
+        '#experience .section-title': 'Work Experience',
+        '#skills .section-title': 'Technical Skills',
+        '#projects .section-title': 'Featured Projects',
+        '#education .section-title': 'Education & Certification',
+    },
+    'id': {
+        '.nav-link[data-section="home"] .nav-link-text': 'Beranda',
+        '.nav-link[data-section="about"] .nav-link-text': 'Tentang',
+        '.nav-link[data-section="experience"] .nav-link-text': 'Pengalaman',
+        '.nav-link[data-section="skills"] .nav-link-text': 'Keahlian',
+        '.nav-link[data-section="projects"] .nav-link-text': 'Portofolio',
+        '.nav-link[data-section="education"] .nav-link-text': 'Pendidikan',
+        '.badge': '🚀 Tersedia untuk Bekerja',
+        '.hero-description': 'Lulusan S1 Teknik Informatika dari <strong>Universitas Adhirajasa Reswara Sanjaya</strong> dengan minat kuat di bidang manajemen data dan solusi berbasis data. Berpengalaman dalam menangani data dan mendukung operasional sistem.',
+        '.hero-btns a.btn-primary': 'Lihat Portofolio',
+        '.hero-btns a.btn-outline': '<i class="fas fa-download"></i> Unduh CV',
+        '#about .section-title': 'Tentang Saya',
+        '.about-info p:nth-child(1)': 'Saya adalah lulusan Teknik Informatika dari Universitas Adhirajasa Reswara Sanjaya yang memiliki antusiasme tinggi dalam dunia pengolahan data, Data Science, dan pengembangan perangkat lunak.Selama masa studi, saya mempelajari proses analisis data mulai dari data preparation, data cleaning, Exploratory Data Analysis (EDA) hingga visualisasi data.',
+        '.about-info p:nth-child(2)': 'Selain memiliki minat dalam bidang data, saya juga memiliki pengalaman dalam pengembangan dan pemeliharaan sistem selama masa magang, termasuk troubleshooting aplikasi dan pengelolaan website. Saya senang memecahkan masalah kompleks melalui kode yang bersih, analisis data yang akurat, serta pengembangan solusi digital yang efektif.',
+        '#experience .section-title': 'Pengalaman Kerja',
+        '#skills .section-title': 'Keahlian Teknis',
+        '#projects .section-title': 'Proyek Pilihan',
+        '#education .section-title': 'Pendidikan & Sertifikasi',
+    }
+};
+
+function translatePage(lang) {
+    const texts = dict[lang];
+    for (const selector in texts) {
+        const el = document.querySelector(selector);
+        if (el) {
+            el.innerHTML = texts[selector];
+        }
+    }
+
+    if (langIdSpan && langEnSpan) {
+        langIdSpan.classList.toggle('active', lang === 'id');
+        langEnSpan.classList.toggle('active', lang === 'en');
+    }
+}
+
+if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'id' ? 'en' : 'id';
+        localStorage.setItem('lang', currentLang);
+        translatePage(currentLang);
+    });
+}
+
+// Translate initially to the preferred language
+translatePage(currentLang);
+
+// --- Theme Toggle Logic ---
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const iconSpan = themeToggle.querySelector('.theme-icon');
+
+// Check Local Storage
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+    body.classList.add('light-theme');
+    body.classList.remove('dark-theme');
+    if (iconSpan) iconSpan.textContent = '☀️';
+    themeToggle.classList.add('active');
+} else {
+    body.classList.add('dark-theme');
+    body.classList.remove('light-theme');
+    if (iconSpan) iconSpan.textContent = '🌙';
+    themeToggle.classList.remove('active');
+}
+
+themeToggle.addEventListener('click', () => {
+    if (body.classList.contains('light-theme')) {
+        body.classList.remove('light-theme');
+        body.classList.add('dark-theme');
+        if (iconSpan) iconSpan.textContent = '🌙';
+        themeToggle.classList.remove('active');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        body.classList.add('light-theme');
+        body.classList.remove('dark-theme');
+        if (iconSpan) iconSpan.textContent = '☀️';
+        themeToggle.classList.add('active');
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+// --- Modal & Gallery Logic ---
+const modalOverlay = document.getElementById('projectModal');
+const closeModalBtn = document.getElementById('closeModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalTags = document.getElementById('modalTags');
+const modalLink = document.getElementById('modalLink');
+const galleryContainer = document.getElementById('galleryImages');
+const prevBtn = document.getElementById('prevImage');
+const nextBtn = document.getElementById('nextImage');
+
+let currentGalleryImages = [];
+let currentImageIndex = 0;
+
+function updateGallery() {
+    const imgs = galleryContainer.querySelectorAll('img');
+    imgs.forEach((img, index) => {
+        if (index === currentImageIndex) {
+            img.classList.add('active');
+        } else {
+            img.classList.remove('active');
+        }
+    });
+}
+
+// Reuse projectCards declared earlier
+projectCards.forEach(card => {
+    card.addEventListener('click', () => {
+        // Get Data
+        const title = card.getAttribute('data-title');
+        const desc = card.getAttribute('data-desc');
+        const tags = card.getAttribute('data-tags').split(',');
+        const link = card.getAttribute('data-link');
+        const images = JSON.parse(card.getAttribute('data-images') || '[]');
+
+        // Set Data
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalLink.href = link;
+
+        modalTags.innerHTML = '';
+        tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.textContent = tag.trim();
+            modalTags.appendChild(span);
+        });
+
+        // Set Gallery
+        galleryContainer.innerHTML = '';
+        currentGalleryImages = images;
+        currentImageIndex = 0;
+
+        if (images.length > 0) {
+            images.forEach((src, idx) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title + ' ' + idx;
+                if (idx === 0) img.classList.add('active');
+                galleryContainer.appendChild(img);
+            });
+
+            // Show/Hide buttons based on image count
+            if (images.length > 1) {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+            } else {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        // Open Modal
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
+});
+
+closeModalBtn.addEventListener('click', () => {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+});
+
+modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+});
+
+prevBtn.addEventListener('click', () => {
+    if (currentGalleryImages.length > 1) {
+        currentImageIndex = (currentImageIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
+        updateGallery();
+    }
+});
+
+nextBtn.addEventListener('click', () => {
+    if (currentGalleryImages.length > 1) {
+        currentImageIndex = (currentImageIndex + 1) % currentGalleryImages.length;
+        updateGallery();
+    }
+});
+
+// --- Scroll Animations (Intersection Observer) ---
+const fadeElements = document.querySelectorAll('.fade-up-element, .glass-card, .timeline-item, .skill-category');
+
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+};
+
+const fadeObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // If it's an element that doesn't have fade-up-element yet
+            if (!entry.target.classList.contains('fade-up-element')) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+            observer.unobserve(entry.target); // Animasi sekali saja
+        }
+    });
+}, observerOptions);
+
+fadeElements.forEach(el => {
+    // Set initial state
+    if (!el.classList.contains('fade-up-element')) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+    }
+    fadeObserver.observe(el);
+});
+
+// --- Skill Bar Animation ---
+const progressLines = document.querySelectorAll('.progress-line span');
+
+progressLines.forEach(line => {
+    line.setAttribute('data-width', line.style.width);
+    line.style.transition = 'none'; 
+    line.style.width = '0%';
+});
+
+// Force reflow
+void document.body.offsetHeight;
+
+progressLines.forEach(line => {
+    line.style.transition = ''; 
+});
+
+const skillObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const targetWidth = entry.target.getAttribute('data-width');
+            setTimeout(() => {
+                entry.target.style.width = targetWidth;
+            }, 300); // Slight delay for better effect
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+progressLines.forEach(line => {
+    skillObserver.observe(line);
+});
