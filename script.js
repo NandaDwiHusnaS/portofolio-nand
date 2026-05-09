@@ -154,41 +154,135 @@ let currentLang = localStorage.getItem('lang') || 'en';
 
 const dict = {
     'en': {
+        // --- Navigation ---
         '.nav-link[data-section="home"] .nav-link-text': 'Home',
         '.nav-link[data-section="about"] .nav-link-text': 'About',
         '.nav-link[data-section="experience"] .nav-link-text': 'Experience',
         '.nav-link[data-section="skills"] .nav-link-text': 'Skills',
         '.nav-link[data-section="projects"] .nav-link-text': 'Portfolio',
         '.nav-link[data-section="education"] .nav-link-text': 'Education',
+        '.nav-link[data-section="contact"] .nav-link-text': 'Contact',
+
+        // --- Hero Section ---
         '.badge': '🚀 Available for Work',
+        '.hero-text-content h1': 'Hi, I\'m <span class="text-gradient">Nanda Dwi Husna Sadikin</span>',
+        '.job-title': 'Informatics Engineer | Data Science & Web Dev Enthusiast',
         '.hero-description': 'Bachelor of Informatics Engineering graduate from <strong>Adhirajasa Reswara Sanjaya University</strong> with a strong interest in data management and data-driven solutions. Experienced in handling data and supporting system operations.',
         '.hero-btns a.btn-primary': 'View Portfolio',
         '.hero-btns a.btn-outline': '<i class="fas fa-download"></i> Download CV',
+
+        // --- About Section ---
         '#about .section-title': 'About Me',
         '.about-info p:nth-child(1)': 'I am an Informatics Engineering graduate from Adhirajasa Reswara Sanjaya University with a strong interest in data processing, Data Science, and software development.During my studies, I learned various data analysis processes including data preparation, data cleaning, Exploratory Data Analysis(EDA), and data visualization.',
         '.about-info p:nth-child(2)': 'In addition to my interest in data, I also have experience in system development and maintenance during my internship, including application troubleshooting and website management. I enjoy solving complex problems through clean code, accurate data analysis, and the development of effective digital solutions.',
+        '.about-education .sub-title': '<i class="fas fa-graduation-cap"></i> Education',
+        '.about-education .edu-item:nth-child(2) h4': 'Bachelor of Informatics Engineering',
+        '.about-education .edu-item:nth-child(2) p': 'Adhirajasa Reswara Sanjaya University',
+        '.about-education .edu-item:nth-child(3) h4': 'Software Engineering',
+        '.about-education .edu-item:nth-child(3) p': 'SMK Negeri 7 Baleendah',
+        
+        // --- Experience Section ---
         '#experience .section-title': 'Work Experience',
+            // PT. Arkamaya
+            '.timeline-item:nth-child(1) .timeline-company': 'Web Developer Intern',
+            '.timeline-item:nth-child(1) .timeline-location': '<i class="fas fa-building"></i> PT. Arkamaya - Bandung',
+            '.timeline-item:nth-child(1) .badge-magang': 'Internship',
+            '.timeline-item:nth-child(1) .timeline-date': '<i class="fas fa-calendar-alt"></i> May 2024 – January 2025',
+            '.timeline-item:nth-child(1) .timeline-tasks li:nth-child(1) span': 'Assisted in the maintenance and troubleshooting of corporate management systems to ensure smooth user operations.',
+            '.timeline-item:nth-child(1) .timeline-tasks li:nth-child(2) span': 'Identified Frontend and Backend bugs and provided systematic technical solutions.',
+            '.timeline-item:nth-child(1) .timeline-tasks li:nth-child(3) span': 'Managed system documentation using GitLab as version control for efficient team coordination.',
+
+            // CV. Cyberlabs
+            '.timeline-item:nth-child(2) .timeline-company': 'Programmer Intern',
+            '.timeline-item:nth-child(2) .timeline-location': '<i class="fas fa-building"></i> CV. Cyberlabs - Bandung',
+            '.timeline-item:nth-child(2) .badge-magang': 'Internship',
+            '.timeline-item:nth-child(2) .timeline-date': '<i class="fas fa-calendar-alt"></i> January 2020 – April 2020',
+            '.timeline-item:nth-child(2) .timeline-tasks li:nth-child(1) span': 'Developed company profile websites by implementing CRUD (Create, Read, Update, Delete) functionalities.',
+            '.timeline-item:nth-child(2) .timeline-tasks li:nth-child(2) span': 'Designed progressive concepts and workflows for innovative marketplace platform development.',
+            '.timeline-item:nth-child(2) .timeline-tasks li:nth-child(3) span': 'Mastered Git for source code management along with deployment and hosting management using FileZilla.',
+
+            // RevoU
+            '.timeline-item:nth-child(3) .timeline-company': 'Data & Software Engineering',
+            '.timeline-item:nth-child(3) .timeline-location': '<i class="fas fa-university"></i> RevoU (Independent Study)',
+            '.timeline-item:nth-child(3) .badge-freelance': 'Education',
+            '.timeline-item:nth-child(3) .timeline-date': '<i class="fas fa-calendar-alt"></i> Aug 2023 – Dec 2023',
+            '.timeline-item:nth-child(3) .timeline-tasks li:nth-child(1) span': 'Studied Data Analytics and Software Engineering fundamentals, including data processing, databases, and software development lifecycles.',
+            '.timeline-item:nth-child(3) .timeline-tasks li:nth-child(2) span': 'Collaborated on E-commerce website projects focusing on backend development and implementing features like authentication and product management.',
+            '.timeline-item:nth-child(3) .timeline-tasks li:nth-child(3) span': 'Performed data analysis on video game datasets to generate business insights and market trend recommendations.',
+
+        // --- Skill Section ---
         '#skills .section-title': 'Technical Skills',
+
+        // --- Project Section ---
         '#projects .section-title': 'Featured Projects',
+
+        // --- Education Section ---
         '#education .section-title': 'Education & Certification',
     },
     'id': {
+         // --- Navigation ---
         '.nav-link[data-section="home"] .nav-link-text': 'Beranda',
         '.nav-link[data-section="about"] .nav-link-text': 'Tentang',
         '.nav-link[data-section="experience"] .nav-link-text': 'Pengalaman',
         '.nav-link[data-section="skills"] .nav-link-text': 'Keahlian',
         '.nav-link[data-section="projects"] .nav-link-text': 'Portofolio',
         '.nav-link[data-section="education"] .nav-link-text': 'Pendidikan',
+        '.nav-link[data-section="contact"] .nav-link-text': 'Kontak',
+
+        // --- Hero Section ---
         '.badge': '🚀 Tersedia untuk Bekerja',
+        '.hero-text-content h1': 'Halo, Saya <span class="text-gradient">Nanda Dwi Husna Sadikin</span>',
+        '.job-title': 'Teknik Informatika | Antusias Data Science & Web Dev',
         '.hero-description': 'Lulusan S1 Teknik Informatika dari <strong>Universitas Adhirajasa Reswara Sanjaya</strong> dengan minat kuat di bidang manajemen data dan solusi berbasis data. Berpengalaman dalam menangani data dan mendukung operasional sistem.',
         '.hero-btns a.btn-primary': 'Lihat Portofolio',
         '.hero-btns a.btn-outline': '<i class="fas fa-download"></i> Unduh CV',
+
+        // --- About Section ---
         '#about .section-title': 'Tentang Saya',
         '.about-info p:nth-child(1)': 'Saya adalah lulusan Teknik Informatika dari Universitas Adhirajasa Reswara Sanjaya yang memiliki antusiasme tinggi dalam dunia pengolahan data, Data Science, dan pengembangan perangkat lunak.Selama masa studi, saya mempelajari proses analisis data mulai dari data preparation, data cleaning, Exploratory Data Analysis (EDA) hingga visualisasi data.',
         '.about-info p:nth-child(2)': 'Selain memiliki minat dalam bidang data, saya juga memiliki pengalaman dalam pengembangan dan pemeliharaan sistem selama masa magang, termasuk troubleshooting aplikasi dan pengelolaan website. Saya senang memecahkan masalah kompleks melalui kode yang bersih, analisis data yang akurat, serta pengembangan solusi digital yang efektif.',
+        '.about-education .sub-title': '<i class="fas fa-graduation-cap"></i> Pendidikan',
+        '.about-education .edu-item:nth-child(2) h4': 'S1 Teknik Informatika',
+        '.about-education .edu-item:nth-child(2) p': 'Universitas Adhirajasa Reswara Sanjaya',
+        '.about-education .edu-item:nth-child(3) h4': 'Rekayasa Perangkat Lunak',
+        '.about-education .edu-item:nth-child(3) p': 'SMK Negeri 7 Baleendah',
+
+        // Experience Section 
         '#experience .section-title': 'Pengalaman Kerja',
+            // PT. Arkamaya
+            '.timeline-item:nth-child(1) .timeline-company': 'Web Developer Intern',
+            '.timeline-item:nth-child(1) .timeline-location': '<i class="fas fa-building"></i> PT. Arkamaya - Bandung',
+            '.timeline-item:nth-child(1) .badge-magang': 'Magang',
+            '.timeline-item:nth-child(1) .timeline-date': '<i class="fas fa-calendar-alt"></i> Mei 2024 – Januari 2025',
+            '.timeline-item:nth-child(1) .timeline-tasks li:nth-child(1) span': 'Membantu pemeliharaan dan troubleshooting sistem manajemen perusahaan untuk memastikan kelancaran operasional user.',
+            '.timeline-item:nth-child(1) .timeline-tasks li:nth-child(2) span': 'Melakukan identifikasi bug pada Frontend dan Backend serta memberikan solusi perbaikan secara sistematis.',
+            '.timeline-item:nth-child(1) .timeline-tasks li:nth-child(3) span': 'Mengelola dokumentasi sistem menggunakan GitLab sebagai version control untuk koordinasi tim yang efisien.',
+
+            // CV. Cyberlabs
+            '.timeline-item:nth-child(2) .timeline-company': 'Programmer Intern',
+            '.timeline-item:nth-child(2) .timeline-location': '<i class="fas fa-building"></i> CV. Cyberlabs - Bandung',
+            '.timeline-item:nth-child(2) .badge-magang': 'Magang',
+            '.timeline-item:nth-child(2) .timeline-date': '<i class="fas fa-calendar-alt"></i> Januari 2020 – April 2020',
+            '.timeline-item:nth-child(2) .timeline-tasks li:nth-child(1) span': 'Mengembangkan website profil perusahaan dengan mengimplementasikan fitur CRUD (Create, Read, Update, Delete).',
+            '.timeline-item:nth-child(2) .timeline-tasks li:nth-child(2) span': 'Merancang konsep dan langkah-langkah progresif dalam pengembangan platform marketplace yang inovatif.',
+            '.timeline-item:nth-child(2) .timeline-tasks li:nth-child(3) span': 'Mempelajari penggunaan Git untuk manajemen source code serta melakukan deployment dan pengelolaan hosting menggunakan FileZilla.',
+
+            // RevoU
+            '.timeline-item:nth-child(3) .timeline-company': 'Data & Software Engineering',
+            '.timeline-item:nth-child(3) .timeline-location': '<i class="fas fa-university"></i> RevoU (Studi Independen)',
+            '.timeline-item:nth-child(3) .badge-freelance': 'Pendidikan',
+            '.timeline-item:nth-child(3) .timeline-date': '<i class="fas fa-calendar-alt"></i> Agu 2023 – Des 2023',
+            '.timeline-item:nth-child(3) .timeline-tasks li:nth-child(1) span': 'Mempelajari dasar Data Analyst dan Software Engineering, termasuk pengolahan data, database, serta alur pengembangan perangkat lunak.',
+            '.timeline-item:nth-child(3) .timeline-tasks li:nth-child(2) span': 'Terlibat dalam proyek pengembangan website E-commerce dengan fokus pada pengembangan backend dan implementasi fitur utama.',
+            '.timeline-item:nth-child(3) .timeline-tasks li:nth-child(3) span': 'Melakukan analisis data pada dataset video games untuk menghasilkan insight, rekomendasi, dan strategi bisnis.',
+
+        // --- Skill Section ---
         '#skills .section-title': 'Keahlian Teknis',
+
+        // --- Project Section ---
         '#projects .section-title': 'Proyek Pilihan',
+
+        // --- education section ---
         '#education .section-title': 'Pendidikan & Sertifikasi',
     }
 };
